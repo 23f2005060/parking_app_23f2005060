@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Login</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f8ff;
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 30px;
+      border: 2px solid #000;
+      border-radius: 20px;
+      box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+    }
+    .login-title {
+      font-weight: bold;
+      text-align: center;
+      color: #6a0dad;
+      margin-bottom: 20px;
+    }
+    .form-label {
+      font-weight: 500;
+    }
+    .btn-login {
+      background-color: #87cefa;
+      border: 1px solid #000;
+      color: black;
+      font-weight: bold;
+    }
+    .create-account {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      color: orange;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="login-box bg-white">
+    <h2 class="login-title">User Login</h2>
+    <form>
+      <div class="mb-3">
+        <label for="email" class="form-label">Registered Email ID:</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter email">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password :</label>
+        <input type="password" class="form-control" id="password" placeholder="Enter password">
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-login">Login</button>
+      </div>
+      <a href="#" class="create-account">Create Account?</a>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
