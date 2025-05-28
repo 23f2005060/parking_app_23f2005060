@@ -37,7 +37,15 @@
       display: block;
       margin-top: 10px;
       text-align: center;
-      color: orange;
+      color: green;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .message {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      color: blue;
       font-weight: bold;
       text-decoration: none;
     }
@@ -51,16 +59,19 @@
     <form>
       <div class="mb-3">
         <label for="username" class="form-label">Username</label>
-        <input type="username" class="form-control" id="username" placeholder="Enter Username">
+        <input type="username" class="form-control" id="username" placeholder="Enter Username" name="username">
       </div>
       <div class="mb-3">
         <label for="password" class="form-label">Password</label>
-        <input type="password" class="form-control" id="password" placeholder="Enter password">
+        <input type="password" class="form-control" id="password" placeholder="Enter password" name="pwd">
       </div>
       <div class="d-grid">
-        <button type="submit" class="btn btn-login">Login</button>
+        <button type="submit" class="btn btn-login" value="Login">Login</button>
       </div>
-      <a href="#" class="register">Register here!</a>
+      <div class="message">
+        Are you a new user?
+        <a href="#" class="register">Register here!</a>
+      </div>
     </form>
   </div>
 </div>
