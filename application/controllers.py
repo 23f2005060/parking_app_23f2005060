@@ -9,6 +9,10 @@ import matplotlib.pyplot as plt
 import matplotlib
 matplotlib.use("Agg")
 
+@app.route("/")
+def base():
+    return render_template("base.html")
+
 @app.route("/login",methods=["GET","POST"])
 def login():
     if request.method == "POST":
@@ -18,7 +22,7 @@ def login():
         if this_user:
             if this_user.password == pwd:
                 if this_user.type == "admin":
-                    return render_template("admin_dash.html",username = username)
+                    return redirect("/admin")
                 else:
                     return render_template("user_dash.html",username = username)
             else:
@@ -38,9 +42,38 @@ def register():
         if this_user:
             return "user already exists"
         else:
-            db.create_all()
             new_user = User(username=username,email=email,password=pwd)
             db.session.add(new_user)
             db.session.commit()
             return redirect("/login")
     return render_template("register.html")
+
+@app.route("/admin")
+def admin():
+    all_lots = ParkingLot.query.all()
+    return render_template("admin_dash.html", all_lots=all_lots)
+
+@app.route("/add_lot",methods=["GET","POST"])
+def add_lot():
+    if request.method == "POST":
+        loc = request.form.get("location")
+        pin = request.form.get("pin")
+        price = request.form.get("price")
+        num = int(request.form.get("number"))
+        lot = ParkingLot(location_name=loc,pincode=pin,price_per_hour=price,number_of_spots=num)
+        db.session.add(lot)
+        db.session.commit()
+        id = lot.id
+        for i in range(num):
+            spot = ParkingSpot(lot_id=id)
+            db.session.add(spot)
+            db.session.commit()
+    return render_template("add_lot.html")
+
+@app.route("/edit_lot",methods=["GET","POST"])
+def edit_lot():
+    return render_template("edit_lot.html")
+
+@app.route("/view_delete",methods=["GET","POST"])
+def view_delete():
+    return render_template("view_delete.html")

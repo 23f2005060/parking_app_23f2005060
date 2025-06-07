@@ -28,11 +28,16 @@
       width: 30px;
       height: 30px;
       margin: 2px;
-      line-height: 30px;
       text-align: center;
       border-radius: 5px;
-      display: inline-block;
+      display: inline-flex;       /* changed from inline-block */
+      align-items: center;        /* vertical alignment */
+      justify-content: center;    /* horizontal alignment */
+      border: none;               /* optional: if you're using <button> */
+      cursor: pointer;            /* optional: makes it look clickable */
+      font-size: 17px;            /* optional: tweak font size */
     }
+
     .available {
       background-color: #d0f0ff;
     }
@@ -40,6 +45,7 @@
       background-color: #ffd1d1;
     }
     .section-title {
+      text-align: start;
       font-size: 24px;
       font-weight: bold;
       color: #2d5da7;
@@ -56,58 +62,32 @@
 <body>
 
   <div class="navbar navbar-custom p-2">
-    <span class="welcome-text">Welcome {{username}}</span>
+    <span class="welcome-text">Welcome Admin</span>
     <span class="mx-3"><a href="#">Home</a> | <a href="#">Users</a> | <a href="#">Search</a> | <a href="#">Summary</a> | <a href="/login">Logout</a></span>
   </div>
 
   <div class="container mt-4">
     <div class="section-title">Parking Lots</div>
     <div class="d-flex flex-wrap">
+      {% for lot in all_lots%}
       <!-- Parking Lot 1 -->
       <div class="lot-card">
-        <div><strong>Parking#1</strong></div>
-        <div><a href="#" class="text-warning">Edit</a> | <a href="#" class="text-danger">Delete</a></div>
-        <div class="text-success">(Occupied: 3/15)</div>
+        <div><strong>{{lot.location_name}}</strong></div>
+        <div><a href="/edit_lot/{{lot.id}}" class="text-warning">Edit</a> | <a href="delete/{{lot.id}}" class="text-danger">Delete</a></div>
+        <div class="text-success">(Occupied: {{lot.occupied}}/{{lot.number_of_spots}})</div>
         <div class="d-flex flex-wrap mt-2">
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-        </div>
+        {% for spot in lot.spots %}
+          {% if spot.status == "available" %}
+          <a href="/view_delete/{{spot.id}}" class="btn slot available">A</a>
+          {% else %}
+          <a href="/view_delete/{{spot.id}}" class="btn slot occupied">O</a>
+          {% endif %}
+        {% endfor %}
       </div>
-
-      <!-- Parking Lot 2 -->
-      <div class="lot-card">
-        <div><strong>Parking#2</strong></div>
-        <div><a href="#" class="text-warning">Edit</a> | <a href="#" class="text-danger">Delete</a></div>
-        <div class="text-success">(Occupied: 4/10)</div>
-        <div class="d-flex flex-wrap mt-2">
-          <div class="slot occupied">O</div>
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-          <div class="slot occupied">O</div>
-          <div class="slot available">A</div>
-          <div class="slot available">A</div>
-        </div>
       </div>
+      {% endfor %}
     </div>
-
-    <button class="btn add-lot-btn mt-4">+ Add Lot</button>
+    <a href="/add_lot" class="btn add-lot-btn mt-4">+ Add Lot</a>
   </div>
 
 </body>

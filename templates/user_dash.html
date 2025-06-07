@@ -10,6 +10,9 @@
       padding: 10px;
       border-radius: 10px;
     }
+    .navbar-custom {
+      background-color: #c3edb0;
+    }
     .section-title {
       background-color: #e3f2fd;
       color: #1565c0;
@@ -34,16 +37,9 @@
 <body class="container my-4">
 
   <!-- Header -->
-  <div class="header-bar d-flex justify-content-between align-items-center">
-    <div class="text-danger fw-bold">Welcome {{username}}</div>
-    <div>
-      <a href="#" class="me-2 text-dark text-decoration-none">Home</a>
-      <a href="#" class="me-2 text-dark text-decoration-none">Summary</a>
-      <a href="#" class="text-dark text-decoration-none">Logout</a>
-    </div>
-    <div>
-      <a href="#" class="text-primary text-decoration-none">Edit Profile</a>
-    </div>
+  <div class="navbar navbar-custom p-2">
+    <span class="welcome-text">Welcome {{username}}</span>
+    <span class="mx-3"><a href="#">Home</a> | <a href="#">Summary</a> | <a href="/login">Logout</a></span>
   </div>
 
   <!-- Recent Parking History -->
