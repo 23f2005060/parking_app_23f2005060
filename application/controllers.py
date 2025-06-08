@@ -99,3 +99,10 @@ def delete_spot(spot_id):
         db.session.delete(spot)
         db.session.commit()
     return redirect("/admin")
+
+@app.route("/add_spot/<int:lot_id>")
+def add_spot(lot_id):
+    spot = ParkingSpot(lot_id=lot_id)
+    db.session.add(spot)
+    db.session.commit()
+    return redirect("/admin")

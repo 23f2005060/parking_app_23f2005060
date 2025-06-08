@@ -45,6 +45,9 @@
     .occupied {
       background-color: #ffd1d1;
     }
+    .add{
+      background-color: gold;
+    }
     .section-title {
       text-align: start;
       font-size: 24px;
@@ -75,8 +78,9 @@
       <div class="lot-card">
         <div><strong>{{lot.location_name}}</strong></div>
         <div>
+          <a href="/edit_lot/{{lot.id}}" class="text-warning">Edit</a>
           {% if lot.occupied == 0 %}
-          <a href="/edit_lot/{{lot.id}}" class="text-warning">Edit</a> | <a href="delete_lot/{{lot.id}}" class="text-danger">Delete</a>
+          | <a href="delete_lot/{{lot.id}}" class="text-danger">Delete</a>
           {% endif %}
         </div>
         <div class="text-success">(Occupied: {{lot.occupied}}/{{lot.total}})</div>
@@ -88,6 +92,7 @@
           <a href="/view_delete/{{spot.id}}" class="btn slot occupied">O</a>
           {% endif %}
         {% endfor %}
+        <a href="/add_spot/{{lot.id}}" class="btn slot add"><em>+</em></a>
       </div>
       </div>
       {% endfor %}
