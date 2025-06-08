@@ -28,6 +28,9 @@ class ParkingLot(db.Model):
     @property
     def occupied(self):
         return len([spot for spot in self.spots if spot.status == 'occupied'])
+    @property
+    def total(self):
+        return len([spot for spot in self.spots])
 class ParkingSpot(db.Model):
     __tablename__ = 'parking_spot'
 

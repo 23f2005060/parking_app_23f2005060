@@ -21,6 +21,7 @@
       border: 2px solid #d4ecff;
       border-radius: 10px;
       padding: 10px;
+      margin-top: 20px;
       margin-right: 20px;
       width: 220px;
     }
@@ -73,8 +74,12 @@
       <!-- Parking Lot 1 -->
       <div class="lot-card">
         <div><strong>{{lot.location_name}}</strong></div>
-        <div><a href="/edit_lot/{{lot.id}}" class="text-warning">Edit</a> | <a href="delete/{{lot.id}}" class="text-danger">Delete</a></div>
-        <div class="text-success">(Occupied: {{lot.occupied}}/{{lot.number_of_spots}})</div>
+        <div>
+          {% if lot.occupied == 0 %}
+          <a href="/edit_lot/{{lot.id}}" class="text-warning">Edit</a> | <a href="delete_lot/{{lot.id}}" class="text-danger">Delete</a>
+          {% endif %}
+        </div>
+        <div class="text-success">(Occupied: {{lot.occupied}}/{{lot.total}})</div>
         <div class="d-flex flex-wrap mt-2">
         {% for spot in lot.spots %}
           {% if spot.status == "available" %}

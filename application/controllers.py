@@ -1,4 +1,4 @@
-from flask import Flask,render_template,redirect,request
+from flask import Flask,render_template,redirect,request,flash
 from flask import current_app as app #it refers to the app object created
 
 from .models import *# both resides in same folder
@@ -68,12 +68,29 @@ def add_lot():
             spot = ParkingSpot(lot_id=id)
             db.session.add(spot)
             db.session.commit()
+        return redirect("/admin")
     return render_template("add_lot.html")
 
 @app.route("/edit_lot",methods=["GET","POST"])
 def edit_lot():
     return render_template("edit_lot.html")
 
-@app.route("/view_delete",methods=["GET","POST"])
-def view_delete():
-    return render_template("view_delete.html")
+@app.route("/delete_lot/<int:lot_id>")
+def delete_lot(lot_id):
+    lot = ParkingLot.query.get(lot_id)
+    db.session.delete(lot)
+    db.session.commit()
+    return redirect("/admin")
+
+@app.route("/view_delete/<int:spot_id>",methods=["GET","POST"])
+def view_delete(spot_id):
+    spot = ParkingSpot.query.get(spot_id)
+    return render_template("view_delete.html",spot=spot)
+
+@app.route("/delete_spot/<int:spot_id>")
+def delete_spot(spot_id):
+    spot = ParkingSpot.query.get(spot_id)
+    if spot.status != 'occupied':
+        db.session.delete(spot)
+        db.session.commit()
+    return redirect("/admin")
