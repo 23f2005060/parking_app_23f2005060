@@ -77,8 +77,13 @@ def edit_lot():
 
 @app.route("/delete_lot/<int:lot_id>")
 def delete_lot(lot_id):
-    lot = ParkingLot.query.get(lot_id)
+    id = lot_id
+    lot = ParkingLot.query.get(id)
+    spots = lot.spots
     db.session.delete(lot)
+    db.session.commit()
+    for spot in spots:
+        db.session.delete(spot)
     db.session.commit()
     return redirect("/admin")
 
