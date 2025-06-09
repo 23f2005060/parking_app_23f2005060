@@ -9,7 +9,7 @@ class User(db.Model):
     email_id = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     pincode = db.Column(db.String(6), nullable=False)
-    type = db.Column(db.String(20), default='general')
+    type = db.Column(db.String(20), default='general',nullable=False)
 
     bookings = db.relationship('Booking', backref='user', cascade="all, delete", passive_deletes=True)
 

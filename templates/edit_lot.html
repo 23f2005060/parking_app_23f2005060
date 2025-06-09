@@ -54,30 +54,25 @@
   <div class="form-header">
     Edit Parking Lot
   </div>
-  <form>
+  <form action="/edit_lot/{{lot_id}}" method="post">
     <div class="mb-3">
       <label for="locationName" class="form-label">Prime Location Name:</label>
-      <input type="text" class="form-control text-warning-custom" id="locationName" placeholder="locationName">
+      <input type="text" class="form-control text-warning-custom" id="locationName" placeholder="locationName" name="loc">
     </div>
 
     <div class="mb-3">
       <label for="pincode" class="form-label">Pin code:</label>
-      <input type="text" class="form-control text-warning-custom" id="pincode" placeholder="6-digit pincode">
+      <input type="text" class="form-control text-warning-custom" id="pincode" placeholder="6-digit pincode" name="pin">
     </div>
 
     <div class="mb-3">
       <label for="price" class="form-label">Price (per hour):</label>
-      <input type="number" class="form-control text-warning-custom" id="price" placeholder="integer-value">
-    </div>
-
-    <div class="mb-3">
-      <label for="maxSpots" class="form-label">Number of spots:</label>
-      <input type="number" class="form-control text-warning-custom" id="maxSpots" placeholder="number">
+      <input type="number" class="form-control text-warning-custom" id="price" placeholder="integer-value" name="price">
     </div>
 
     <div class="form-footer">
       <button type="submit" class="btn btn-primary">Update</button>
-      <button type="button" class="btn btn-secondary">Cancel</button>
+      <a href="/admin" class="btn btn-secondary">Cancel</a>
     </div>
   </form>
 </div>

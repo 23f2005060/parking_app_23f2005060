@@ -38,11 +38,12 @@ def register():
         username = request.form.get("username")
         email = request.form.get("email")
         pwd = request.form.get("pwd")
+        pin = request.form.get("pin")
         this_user = User.query.filter_by(username=username).first()
         if this_user:
             return "user already exists"
         else:
-            new_user = User(username=username,email=email,password=pwd)
+            new_user = User(username=username,email_id=email,password=pwd,pincode=pin)
             db.session.add(new_user)
             db.session.commit()
             return redirect("/login")
@@ -52,6 +53,11 @@ def register():
 def admin():
     all_lots = ParkingLot.query.all()
     return render_template("admin_dash.html", all_lots=all_lots)
+
+@app.route("/user_list")
+def user_list():
+    all_users = User.query.filter_by(type='general').all()
+    return render_template("user_list.html", users=all_users)
 
 @app.route("/add_lot",methods=["GET","POST"])
 def add_lot():
@@ -71,9 +77,20 @@ def add_lot():
         return redirect("/admin")
     return render_template("add_lot.html")
 
-@app.route("/edit_lot",methods=["GET","POST"])
-def edit_lot():
-    return render_template("edit_lot.html")
+@app.route("/edit_lot/<int:lot_id>",methods=["GET","POST"])
+def edit_lot(lot_id):
+    if request.method == "POST":
+        id = lot_id
+        loc = request.form.get("loc")
+        pin = request.form.get("pin")
+        price = request.form.get("price")
+        lot = ParkingLot.query.get(id)
+        lot.location_name = loc
+        lot.pincode = pin
+        lot.price_per_hour = price
+        db.session.commit()
+        return redirect("/admin")
+    return render_template("edit_lot.html",lot_id=lot_id)
 
 @app.route("/delete_lot/<int:lot_id>")
 def delete_lot(lot_id):
