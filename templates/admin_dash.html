@@ -69,7 +69,7 @@
     <span class="welcome-text">Welcome Admin</span>
     <span class="mx-3">
       <a href="/user_list" class="text-primary text-decoration-none">Users</a> 
-      | <a href="#" class="text-primary text-decoration-none">Search</a> 
+      | <a href="/search_lot" class="text-primary text-decoration-none">Search</a> 
       | <a href="#" class="text-primary text-decoration-none">Summary</a> 
       | <a href="/" class="text-primary text-decoration-none">Logout</a>
     </span>
@@ -88,7 +88,7 @@
           | <a href="delete_lot/{{lot.id}}" class="text-danger">Delete</a>
           {% endif %}
         </div>
-        <div class="text-success">(Occupied: {{lot.occupied}}/{{lot.total}})</div>
+        <div class="text-success">(Occupied:{{lot.occupied}}/{{lot.total}})</div>
         <div class="d-flex flex-wrap mt-2">
         {% for spot in lot.spots %}
           {% if spot.status == "available" %}

@@ -59,6 +59,19 @@ def user_list():
     all_users = User.query.filter_by(type='general').all()
     return render_template("user_list.html", users=all_users)
 
+@app.route("/search_lot",methods=["GET","POST"])
+def search_lot():
+    if request.method == "POST":
+        key = request.form.get("search_key")
+        attribute = request.form.get("query")
+        if key == "location":
+            all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
+            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
+        if key == "pincode":
+            all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
+            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
+    return render_template("admin_search.html")
+
 @app.route("/add_lot",methods=["GET","POST"])
 def add_lot():
     if request.method == "POST":
