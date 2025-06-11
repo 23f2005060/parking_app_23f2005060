@@ -65,6 +65,12 @@ def user_dash(id):
 
     return render_template("user_dash.html",user=user)
 
+@app.route("/book_spot/<int:user_id>/<int:lot_id>")
+def book_spot(user_id,lot_id):
+    spot = ParkingSpot.query.filter_by(lot_id=lot_id, status='available').first()
+    return render_template("book_spot.html",uid=user_id,lid=lot_id,spot=spot)
+
+
 @app.route("/admin")
 def admin():
     all_lots = ParkingLot.query.all()

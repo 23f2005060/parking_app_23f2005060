@@ -116,7 +116,11 @@
           <td>{{lot.location_name}}</td>
           <td>{{lot.pincode}}</td>
           <td>{{lot.total - lot.occupied}}</td>
-          <td><button class="btn btn-sm btn-primary">Book</button></td>
+          {% if (lot.total - lot.occupied == 0) %}
+          <td>CLOSED</td>
+          {% else %}
+          <td><a href="/book_spot/{{user.id}}/{{lot.id}}" class="btn btn-sm btn-primary">Book</a></td>
+          {% endif %}
         </tr>
         {% endfor %}
       </tbody>
