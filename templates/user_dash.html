@@ -14,6 +14,7 @@
       background-color: #c3edb0;
     }
     .section-title {
+      text-align: center;
       background-color: #e3f2fd;
       color: #1565c0;
       padding: 8px 12px;
@@ -28,9 +29,11 @@
       background-color: #81c784;
       color: white;
     }
-    .search-label {
+    .search {
+      margin: 10px;
       color: red;
       font-weight: bold;
+      text-align: center;
     }
   </style>
 </head>
@@ -38,7 +41,7 @@
 
   <!-- Header -->
   <div class="navbar navbar-custom p-2">
-    <span class="welcome-text">Welcome {{username}}</span>
+    <span class="welcome-text">Welcome {{user.username}}</span>
     <span class="mx-3"><a href="#" class="text-primary text-decoration-none">Home</a> 
       | <a href="#" class="text-primary text-decoration-none">Summary</a> 
       | <a href="/login" class="text-primary text-decoration-none">Logout</a>
@@ -51,7 +54,7 @@
     <table class="table table-bordered">
       <thead>
         <tr>
-          <th>ID</th>
+          <th>Booking Id</th>
           <th>Location</th>
           <th>Vehicle No</th>
           <th>Timestamp</th>
@@ -78,36 +81,44 @@
   </div>
 
   <!-- Search Bar -->
-  <div class="mt-4 mb-2">
-    <label class="search-label">Search parking @location/pin code:</label>
-    <input type="text" class="form-control d-inline-block w-auto ms-2" value="Dadar Road">
+  <div class="search">
+  <h4>search parking lots by location/pincode</h4>
+  <form action="/user_dash/{{user.id}}" method="post" class="d-flex justify-content-center" role="search">
+       <div class="me-2">
+        <select class="form-select" name="search_key">
+          <option selected disabled>Search By</option>
+          <option value="location">Location</option>
+          <option value="pincode">Pincode</option>
+        </select>
+      </div>
+      <input class="form-control w-50 me-2" type="search" name="query" placeholder="Search string">
+      <button class="btn btn-primary" type="submit">Search</button>
+  </form>
   </div>
 
   <!-- Parking Lots -->
   <div class="p-3 border border-primary rounded">
-    <div class="section-title">Parking Lots @ Dadar Road</div>
+    <div class="section-title">Parking Lots @ "{{at}}"</div>
     <table class="table table-bordered">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Address</th>
+          <th>Lot Id</th>
+          <th>Location</th>
+          <th>Pincode</th>
           <th>Availability</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
+        {% for lot in lots %}
         <tr>
-          <td>132</td>
-          <td>K. Gadgil Marg, xxxxx</td>
-          <td>6</td>
+          <td>{{lot.id}}</td>
+          <td>{{lot.location_name}}</td>
+          <td>{{lot.pincode}}</td>
+          <td>{{lot.total - lot.occupied}}</td>
           <td><button class="btn btn-sm btn-primary">Book</button></td>
         </tr>
-        <tr>
-          <td>136</td>
-          <td>Wadala, xxxxx, xxxx</td>
-          <td>10</td>
-          <td><button class="btn btn-sm btn-primary">Book</button></td>
-        </tr>
+        {% endfor %}
       </tbody>
     </table>
   </div>

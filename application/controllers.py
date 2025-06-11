@@ -19,12 +19,13 @@ def login():
         username = request.form.get("username")
         pwd = request.form.get("pwd")
         this_user = User.query.filter_by(username=username).first()
+        id = this_user.id
         if this_user:
             if this_user.password == pwd:
                 if this_user.type == "admin":
                     return redirect("/admin")
                 else:
-                    return render_template("user_dash.html",username = username)
+                    return redirect(f"/user_dash/{id}")
             else:
                 return "password is incorrect"
         else:
@@ -48,6 +49,21 @@ def register():
             db.session.commit()
             return redirect("/login")
     return render_template("register.html")
+
+@app.route("/user_dash/<int:id>",methods=["GET","POST"])
+def user_dash(id):
+    user = User.query.get(id)
+    if request.method == "POST":
+        key = request.form.get("search_key")
+        attribute = request.form.get("query")
+        if key == "location":
+            all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
+            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute)
+        if key == "pincode":
+            all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
+            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute)
+
+    return render_template("user_dash.html",user=user)
 
 @app.route("/admin")
 def admin():
