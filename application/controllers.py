@@ -116,6 +116,9 @@ def search_lot():
     if request.method == "POST":
         key = request.form.get("search_key")
         attribute = request.form.get("query")
+        if key == "username":
+            all_lots = (ParkingLot.query.join(ParkingLot.spots).join(ParkingSpot.bookings).join(Booking.user).filter(User.username.ilike(f"%{attribute}%"),ParkingSpot.status == 'occupied').distinct().all())
+            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
         if key == "location":
             all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
             return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
