@@ -48,6 +48,14 @@ class Booking(db.Model):
     spot_id = db.Column(db.Integer, db.ForeignKey('parking_spot.id',ondelete='CASCADE'), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id',ondelete='CASCADE'), nullable=False)
     vehicle_no = db.Column(db.String(10),nullable=False)
-    parking_time = db.Column(db.DateTime, default=datetime.now, nullable=False)
+    parking_time = db.Column(db.DateTime,nullable=False)
     leaving_time = db.Column(db.DateTime,nullable=True)
     parking_cost = db.Column(db.Float,nullable=True)
+
+    @property
+    def fp_time(self):
+        return self.parking_time.strftime('%d-%m-%Y %H:%M:%S') if self.parking_time else None
+    
+    @property
+    def fl_time(self):
+        return self.leaving_time.strftime('%d-%m-%Y %H:%M:%S') if self.parking_time else None

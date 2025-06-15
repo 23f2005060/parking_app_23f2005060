@@ -21,7 +21,7 @@
       border-radius: 5px;
       margin-bottom: 15px;
     }
-    .btn-release {
+    .btn-leave {
       background-color: #e57373;
       color: white;
     }
@@ -57,25 +57,28 @@
           <th>Booking Id</th>
           <th>Location</th>
           <th>Vehicle No</th>
-          <th>Timestamp</th>
+          <th>IN-time</th>
+          <th>OUT-time</th>
+          <th>COST</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
+        {% for book in bookings %}
         <tr>
-          <td>120</td>
-          <td>xxxxx</td>
-          <td>TN318888</td>
-          <td>xx-xx-xx</td>
-          <td><button class="btn btn-sm btn-release">Release</button></td>
-        </tr>
-        <tr>
-          <td>142</td>
-          <td>xxxxx</td>
-          <td>AP310921</td>
-          <td>xx-xx-xx</td>
+          <td>{{book.id}}</td>
+          <td>{{book.spot.lot.location_name}}</td>
+          <td>{{book.vehicle_no}}</td>
+          <td>{{book.fp_time}}</td>
+          <td>{{book.fl_time}}</td>
+          <td>{{book.parking_cost}}</td>
+          {% if book.leaving_time==None %}
+          <td><a href="/leave_spot/{{book.id}}" class="btn btn-sm btn-leave">Leave</a></td>
+          {% else %}
           <td><button class="btn btn-sm btn-parked">Parked Out</button></td>
+          {% endif %}
         </tr>
+        {% endfor %}
       </tbody>
     </table>
   </div>

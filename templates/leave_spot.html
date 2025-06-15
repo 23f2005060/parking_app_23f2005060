@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leave the Parking Spot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .form-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 25px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      background-color: #fdfcdc;
+    }
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background-color: #ffe580;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+    .prefilled {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-title">Leave the parking spot</div>
+  <form action="/leave_spot/{{id}}" method="post">
+    <div class="mb-3">
+      <label for="spotId" class="form-label">Spot_ID:</label>
+      <input type="text" class="form-control prefilled" id="spotId" name="spot_id" value="{{book.spot_id}}" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="vno" class="form-label">Vehicle_Number:</label>
+      <input type="text" class="form-control prefilled" id="vno" name="vno" value="{{book.vehicle_no}}" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="ptime" class="form-label">Parking_time:</label>
+      <input type="text" class="form-control prefilled" id="ptime" name="ptime" value="{{ptime}}" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="ltime" class="form-label">Leaving_time:</label>
+      <input type="text" class="form-control prefilled" id="ltime" name="ltime" value="{{ltime}}" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="tcost" class="form-label">Total_cost:</label>
+      <input type="text" class="form-control prefilled" id="tcost" name="tcost" value="{{cost}}" readonly>
+    </div>
+    <!-- Additional fields can be added here -->
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary">Leave</button>
+      <a href="/user_dash/{{book.user_id}}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

@@ -53,22 +53,52 @@ def register():
 @app.route("/user_dash/<int:id>",methods=["GET","POST"])
 def user_dash(id):
     user = User.query.get(id)
+    bookings = Booking.query.filter_by(user_id=id).all()  
     if request.method == "POST":
         key = request.form.get("search_key")
         attribute = request.form.get("query")
         if key == "location":
             all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
-            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute)
+            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
         if key == "pincode":
             all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
-            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute)
+            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
 
-    return render_template("user_dash.html",user=user)
+    return render_template("user_dash.html",user=user,bookings=bookings)
 
-@app.route("/book_spot/<int:user_id>/<int:lot_id>")
+@app.route("/book_spot/<int:user_id>/<int:lot_id>",methods=["GET","POST"])
 def book_spot(user_id,lot_id):
     spot = ParkingSpot.query.filter_by(lot_id=lot_id, status='available').first()
-    return render_template("book_spot.html",uid=user_id,lid=lot_id,spot=spot)
+    time = datetime.now()
+    ftime = time.strftime('%H:%M:%S %d-%m-%Y')
+    if request.method == "POST":
+        vno=request.form.get("vehicle_no")
+        book = Booking(spot_id=spot.id,user_id=user_id,vehicle_no=vno,parking_time=time)
+        db.session.add(book)
+        db.session.commit()
+        spot.status='occupied'
+        db.session.commit()
+        return redirect(f"/user_dash/{user_id}")
+    return render_template("book_spot.html",uid=user_id,lid=lot_id,spot=spot,time=ftime)
+
+@app.route("/leave_spot/<int:book_id>",methods=["GET","POST"])
+def leave_spot(book_id):
+    book = Booking.query.get(book_id)
+    in_time = book.parking_time
+    out_time = datetime.now()
+    fptime = in_time.strftime('%H:%M:%S %d-%m-%Y')
+    fltime = out_time.strftime('%H:%M:%S %d-%m-%Y')
+    duration = out_time - book.parking_time
+    no_hours = duration.total_seconds()/3600
+    price = book.spot.lot.price_per_hour
+    cost = round(no_hours*price,2)
+    if request.method=="POST":
+        book.leaving_time=out_time
+        book.spot.status="available"
+        book.parking_cost=cost
+        db.session.commit()
+        return redirect(f"/user_dash/{book.user_id}")
+    return render_template("leave_spot.html",id=book_id,book=book,ptime=fptime,ltime=fltime,cost=cost)
 
 
 @app.route("/admin")

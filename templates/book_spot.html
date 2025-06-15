@@ -35,27 +35,31 @@
 
 <div class="form-container">
   <div class="form-title">Book the parking spot</div>
-  <form>
+  <form action="/book_spot/{{uid}}/{{lid}}" method="post">
     <div class="mb-3">
       <label for="spotId" class="form-label">Spot_ID:</label>
-      <input type="text" class="form-control prefilled" id="spotId" value="{{spot.id}}" readonly>
+      <input type="text" class="form-control prefilled" id="spotId" name="spot_id" value="{{spot.id}}" readonly>
     </div>
     <div class="mb-3">
       <label for="lotId" class="form-label">Lot_ID:</label>
-      <input type="text" class="form-control prefilled" id="lotId" value="{{lid}}" readonly>
+      <input type="text" class="form-control prefilled" id="lotId" name="lot_id" value="{{lid}}" readonly>
     </div>
     <div class="mb-3">
       <label for="userId" class="form-label">User ID:</label>
-      <input type="text" class="form-control prefilled" id="userId" value="{{uid}}" readonly>
+      <input type="text" class="form-control prefilled" id="userId" name="user_id" value="{{uid}}" readonly>
     </div>
     <div class="mb-3">
+      <label for="Timestamp" class="form-label">Timestamp:</label>
+      <input type="text" class="form-control prefilled" id="Timestamp" value="{{time}}" readonly>
+    </div>
+    <div>
       <label for="vehicleNumber" class="form-label">Vehicle Number:</label>
-      <input type="text" class="form-control" id="vehicleNumber" placeholder="Enter your vehicle number">
+      <input type="text" class="form-control" id="vehicleNumber" name="vehicle_no"placeholder="Enter your vehicle number"maxlength="10"oninput="this.value = this.value.toUpperCase()" />
     </div>
     <!-- Additional fields can be added here -->
     <div class="btn-group">
-      <button type="submit" class="btn btn-primary">Reserve</button>
-      <button type="reset" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-primary">Book</button>
+      <a href="/user_dash/{{uid}}" class="btn btn-secondary">Cancel</a>
     </div>
   </form>
 </div>
