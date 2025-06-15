@@ -174,6 +174,11 @@ def view_delete(spot_id):
     spot = ParkingSpot.query.get(spot_id)
     return render_template("view_delete.html",spot=spot)
 
+@app.route("/spot_details/<int:id>")
+def spot_details(id):
+    book = Booking.query.filter_by(spot_id=id,leaving_time=None,parking_cost=None).first()
+    return render_template("spot_details.html",book=book)
+
 @app.route("/delete_spot/<int:spot_id>")
 def delete_spot(spot_id):
     spot = ParkingSpot.query.get(spot_id)

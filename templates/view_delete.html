@@ -45,7 +45,7 @@
     <div class="mb-3 row">
       <h6>Status:
       {% if spot.status == 'occupied' %}
-      <a href="#" class="btn btn-primary">Occupied</a>
+      <a href="/spot_details/{{spot.id}}" class="btn btn-primary">Occupied</a>
       {% else %}
       {{spot.status}}
       {% endif %}
