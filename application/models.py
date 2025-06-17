@@ -19,7 +19,7 @@ class ParkingLot(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     location_name = db.Column(db.String(150), nullable=False)
-    pincode = db.Column(db.String(10), nullable=False)
+    pincode = db.Column(db.String(6), nullable=False)
     price_per_hour = db.Column(db.Integer, nullable=False)
     number_of_spots = db.Column(db.Integer, nullable=False)
 
