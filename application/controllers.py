@@ -54,15 +54,14 @@ def register():
 def user_dash(id):
     user = User.query.get(id)
     bookings = Booking.query.filter_by(user_id=id).all()  
-    if request.method == "POST":
-        key = request.form.get("search_key")
-        attribute = request.form.get("query")
-        if key == "location":
-            all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
-            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
-        if key == "pincode":
-            all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
-            return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
+    key = request.args.get("search_key")
+    attribute = request.args.get("query")
+    if key == "location":
+        all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
+        return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
+    if key == "pincode":
+        all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
+        return render_template("user_dash.html",user=user,lots=all_lots,at=attribute,bookings=bookings)
 
     return render_template("user_dash.html",user=user,bookings=bookings)
 
@@ -111,20 +110,19 @@ def user_list():
     all_users = User.query.filter_by(type='general').all()
     return render_template("user_list.html", users=all_users)
 
-@app.route("/search_lot",methods=["GET","POST"])
+@app.route("/search_lot")
 def search_lot():
-    if request.method == "POST":
-        key = request.form.get("search_key")
-        attribute = request.form.get("query")
-        if key == "username":
-            all_lots = (ParkingLot.query.join(ParkingLot.spots).join(ParkingSpot.bookings).join(Booking.user).filter(User.username.ilike(f"%{attribute}%"),ParkingSpot.status == 'occupied').distinct().all())
-            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
-        if key == "location":
-            all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
-            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
-        if key == "pincode":
-            all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
-            return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
+    key = request.args.get("search_key")
+    attribute = request.args.get("query")
+    if key == "username":
+        all_lots = (ParkingLot.query.join(ParkingLot.spots).join(ParkingSpot.bookings).join(Booking.user).filter(User.username.ilike(f"%{attribute}%"),ParkingSpot.status == 'occupied').distinct().all())
+        return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
+    if key == "location":
+        all_lots = ParkingLot.query.filter(ParkingLot.location_name.ilike(f"%{attribute}%"))
+        return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
+    if key == "pincode":
+        all_lots = ParkingLot.query.filter(ParkingLot.pincode.ilike(f"%{attribute}%"))
+        return render_template("admin_search.html",all_lots=all_lots,key=key,attri=attribute)
     return render_template("admin_search.html")
 
 @app.route("/add_lot",methods=["GET","POST"])
