@@ -1,4 +1,5 @@
 from .database import db
+from sqlalchemy import func
 from datetime import datetime
 
 class User(db.Model):

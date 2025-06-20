@@ -1,4 +1,4 @@
-from flask import Flask,render_template,redirect,request,flash
+from flask import Flask,render_template,redirect,request
 from flask import current_app as app #it refers to the app object created
 
 from .models import *# both resides in same folder
@@ -150,11 +150,17 @@ def edit_lot(lot_id):
         loc = request.form.get("loc")
         pin = request.form.get("pin")
         price = request.form.get("price")
+        add = int(request.form.get("add"))
         lot = ParkingLot.query.get(id)
         lot.location_name = loc
         lot.pincode = pin
         lot.price_per_hour = price
+        lot.number_of_spots = lot.number_of_spots + add
         db.session.commit()
+        for i in range(add):
+            spot = ParkingSpot(lot_id=id)
+            db.session.add(spot)
+            db.session.commit()
         return redirect("/admin")
     return render_template("edit_lot.html",lot_id=lot_id)
 
@@ -188,3 +194,32 @@ def delete_spot(spot_id):
         db.session.commit()
     return redirect("/admin")
 
+@app.route("/admin_summary")
+def admin_summary():
+    users = len(User.query.all())-1
+    spots = len(ParkingSpot.query.all())
+    revenue = db.session.query(func.sum(Booking.parking_cost)).filter(Booking.parking_cost != None).scalar()
+    os = len(ParkingSpot.query.filter_by(status='occupied').all())
+    a_s = len(ParkingSpot.query.filter_by(status='available').all())
+    #graphs
+    #pie chart (occupied & available)
+    labels = ["Occupied","Available"]
+    sizes =[os,a_s]
+    colors = ["red","green"]
+    plt.pie(sizes,labels=labels,colors=colors,autopct = "%1.1f%%")
+    plt.title("Parking Spots")
+    plt.savefig("static/admin_pie.png")
+    plt.clf()
+    #bar chart for revenue per lot
+    results = db.session.query(ParkingLot.location_name,func.sum(Booking.parking_cost)).join(ParkingSpot, ParkingSpot.lot_id == ParkingLot.id).join(Booking, Booking.spot_id == ParkingSpot.id).filter(Booking.parking_cost != None).group_by(ParkingLot.location_name).all()
+    locations = [row[0] for row in results]
+    totals = [row[1] for row in results]
+    plt.bar(locations, totals, color='skyblue')
+    plt.xlabel("Location")
+    plt.ylabel("Total Revenue")
+    plt.title("Revenue per lot")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("static/admin_bar.png")
+    plt.clf()
+    return render_template("admin_sum.html",users=users,spots=spots,revenue=revenue,os=os,a_s=a_s)

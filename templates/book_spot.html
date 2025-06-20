@@ -52,6 +52,10 @@
       <label for="Timestamp" class="form-label">Timestamp:</label>
       <input type="text" class="form-control prefilled" id="Timestamp" value="{{time}}" readonly>
     </div>
+    <div class="mb-3">
+      <label for="price" class="form-label">Price per hour</label>
+      <input type="text" class="form-control prefilled" id="price" value="{{spot.lot.price_per_hour}}" readonly>
+    </div>
     <div>
       <label for="vehicleNumber" class="form-label">Vehicle Number:</label>
       <input type="text" class="form-control" id="vehicleNumber" name="vehicle_no"placeholder="Enter your vehicle number"maxlength="10"oninput="this.value = this.value.toUpperCase()" />

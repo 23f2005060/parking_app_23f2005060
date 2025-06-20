@@ -4,8 +4,7 @@ from application.database import db#3 database
 app = None
 
 def create_app():
-    app = Flask(__name__)
-    app.secret_key = "vishnu" 
+    app = Flask(__name__) 
     app.debug = True
     app.config["SQLALCHEMY_DATABASE_URI"]= "sqlite:///parking_app.sqlite3"#3 database
     db.init_app(app)#3 database
