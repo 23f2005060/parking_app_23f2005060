@@ -211,7 +211,11 @@ def admin_summary():
     plt.savefig("static/admin_pie.png")
     plt.clf()
     #bar chart for revenue per lot
-    results = db.session.query(ParkingLot.location_name,func.sum(Booking.parking_cost)).join(ParkingSpot, ParkingSpot.lot_id == ParkingLot.id).join(Booking, Booking.spot_id == ParkingSpot.id).filter(Booking.parking_cost != None).group_by(ParkingLot.location_name).all()
+    results = db.session.query(ParkingLot.location_name,func.sum(Booking.parking_cost))\
+    .join(ParkingSpot, ParkingSpot.lot_id == ParkingLot.id)\
+    .join(Booking, Booking.spot_id == ParkingSpot.id)\
+    .filter(Booking.parking_cost != None)\
+    .group_by(ParkingLot.location_name).all()
     locations = [row[0] for row in results]
     totals = [row[1] for row in results]
     plt.bar(locations, totals, color='skyblue')
@@ -223,3 +227,33 @@ def admin_summary():
     plt.savefig("static/admin_bar.png")
     plt.clf()
     return render_template("admin_sum.html",users=users,spots=spots,revenue=revenue,os=os,a_s=a_s)
+
+@app.route("/user_summary/<int:user_id>")
+def user_summary(user_id):
+    cin = Booking.query.filter_by(user_id=user_id, leaving_time=None).all()
+    cout = Booking.query.filter(Booking.user_id == user_id,Booking.leaving_time != None).all()
+    exp = db.session.query(func.sum(Booking.parking_cost))\
+        .filter(Booking.user_id == user_id, Booking.parking_cost != None)\
+        .scalar()
+    results = db.session.query(ParkingLot.location_name,func.sum(Booking.parking_cost))\
+            .join(ParkingSpot, ParkingSpot.lot_id == ParkingLot.id) \
+            .join(Booking, Booking.spot_id == ParkingSpot.id) \
+            .filter(Booking.user_id == user_id,Booking.parking_cost != None) \
+            .group_by(ParkingLot.location_name) \
+            .all()
+
+    # Extracting data for plotting
+    locations = [row[0] for row in results]
+    totals = [row[1] for row in results]
+
+    # Plotting the bar chart
+    plt.figure(figsize=(10, 6))
+    plt.bar(locations, totals, color='mediumseagreen')
+    plt.xlabel('Location')
+    plt.ylabel('Expense')
+    plt.title('Expense per lot')
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("static/user_bar.png")
+    plt.clf()
+    return render_template("user_sum.html")

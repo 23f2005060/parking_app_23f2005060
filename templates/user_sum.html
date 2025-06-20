@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .header-bar {
+      background-color: #a8d5a2;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    .navbar-custom {
+      background-color: #c3edb0;
+    }
+    .section-title {
+      text-align: center;
+      background-color: #e3f2fd;
+      color: #1565c0;
+      padding: 8px 12px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+    .btn-leave {
+      background-color: #e57373;
+      color: white;
+    }
+    .btn-parked {
+      background-color: #81c784;
+      color: white;
+    }
+    .search {
+      margin: 10px;
+      color: red;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="container my-4">
+
+  <!-- Header -->
+  <div class="navbar navbar-custom p-2">
+    <span class="welcome-text">Welcome {{user.username}}</span>
+    <span class="mx-3"><a href="/user_dash/{{user_id}}" class="text-primary text-decoration-none">Home</a> 
+      | <a href="/" class="text-primary text-decoration-none">Logout</a>
+    </span>
+  </div>
+
+    <!-- summary -->
+  <div class="table-container mt-4">
+    <div class="section-title">Summary</div>
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td>Number of active bookings</td>
+          <td>{{cin}}</td>
+        </tr>
+        <tr>
+            <td>Number of closed Bookings</td>
+            <td>{{cout}}</td>
+        </tr>
+        <tr>
+            <td>Total Expenditure</td>
+            <td>{{exp}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <img src="/static/user_bar.png" alt="parking spots">
+  </div>
+
+</body>
+</html>
