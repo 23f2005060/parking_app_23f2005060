@@ -166,13 +166,8 @@ def edit_lot(lot_id):
 
 @app.route("/delete_lot/<int:lot_id>")
 def delete_lot(lot_id):
-    id = lot_id
-    lot = ParkingLot.query.get(id)
-    spots = lot.spots
+    lot = ParkingLot.query.get(lot_id)
     db.session.delete(lot)
-    db.session.commit()
-    for spot in spots:
-        db.session.delete(spot)
     db.session.commit()
     return redirect("/admin")
 
@@ -230,8 +225,9 @@ def admin_summary():
 
 @app.route("/user_summary/<int:user_id>")
 def user_summary(user_id):
-    cin = Booking.query.filter_by(user_id=user_id, leaving_time=None).all()
-    cout = Booking.query.filter(Booking.user_id == user_id,Booking.leaving_time != None).all()
+    user = User.query.get(user_id)
+    cin = len(Booking.query.filter_by(user_id=user_id, leaving_time=None).all())
+    cout = len(Booking.query.filter(Booking.user_id == user_id,Booking.leaving_time != None).all())
     exp = db.session.query(func.sum(Booking.parking_cost))\
         .filter(Booking.user_id == user_id, Booking.parking_cost != None)\
         .scalar()
@@ -247,7 +243,6 @@ def user_summary(user_id):
     totals = [row[1] for row in results]
 
     # Plotting the bar chart
-    plt.figure(figsize=(10, 6))
     plt.bar(locations, totals, color='mediumseagreen')
     plt.xlabel('Location')
     plt.ylabel('Expense')
@@ -256,4 +251,4 @@ def user_summary(user_id):
     plt.tight_layout()
     plt.savefig("static/user_bar.png")
     plt.clf()
-    return render_template("user_sum.html")
+    return render_template("user_sum.html",user=user,cin=cin,cout=cout,exp=exp)

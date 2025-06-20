@@ -12,7 +12,7 @@ class User(db.Model):
     pincode = db.Column(db.String(6), nullable=False)
     type = db.Column(db.String(20), default='general',nullable=False)
 
-    bookings = db.relationship('Booking', backref='user', cascade="all, delete", passive_deletes=True)
+    bookings = db.relationship('Booking', backref='user', cascade="all, delete-orphan", passive_deletes=False)
 
 
 class ParkingLot(db.Model):
@@ -24,7 +24,7 @@ class ParkingLot(db.Model):
     price_per_hour = db.Column(db.Integer, nullable=False)
     number_of_spots = db.Column(db.Integer, nullable=False)
 
-    spots = db.relationship('ParkingSpot', backref='lot', cascade="all, delete", passive_deletes=True)
+    spots = db.relationship('ParkingSpot', backref='lot', cascade="all, delete-orphan", passive_deletes=False)
 
     @property
     def occupied(self):
@@ -39,7 +39,7 @@ class ParkingSpot(db.Model):
     lot_id = db.Column(db.Integer, db.ForeignKey('parking_lot.id',ondelete='CASCADE'), nullable=False)
     status = db.Column(db.String(20), default='available')  # available, booked, etc.
 
-    bookings = db.relationship('Booking', backref='spot', cascade="all, delete", passive_deletes=True)
+    bookings = db.relationship('Booking', backref='spot', cascade="all, delete-orphan", passive_deletes=False)
 
 
 class Booking(db.Model):
