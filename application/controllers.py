@@ -185,6 +185,7 @@ def spot_details(id):
 def delete_spot(spot_id):
     spot = ParkingSpot.query.get(spot_id)
     if spot.status != 'occupied':
+        spot.lot.number_of_spots = spot.lot.number_of_spots - 1
         db.session.delete(spot)
         db.session.commit()
     return redirect("/admin")
