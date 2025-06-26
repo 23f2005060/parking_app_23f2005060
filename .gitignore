@@ -1,5 +1,0 @@
-# ignore database file
-*.sqlite3
-
-# ignore generated png files
-*.png
