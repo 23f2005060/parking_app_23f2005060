@@ -197,13 +197,14 @@ def admin_summary():
     a_s = len(ParkingSpot.query.filter_by(status='available').all())
     #graphs
     #pie chart (occupied & available)
-    labels = ["Occupied","Available"]
-    sizes =[os,a_s]
-    colors = ["red","green"]
-    plt.pie(sizes,labels=labels,colors=colors,autopct = "%1.1f%%")
-    plt.title("Parking Spots")
-    plt.savefig("static/admin_pie.png")
-    plt.clf()
+    if os != 0 or a_s != 0:
+        labels = ["Occupied","Available"]
+        sizes =[os,a_s]
+        colors = ["red","green"]
+        plt.pie(sizes,labels=labels,colors=colors,autopct = "%1.1f%%")
+        plt.title("Parking Spots")
+        plt.savefig("static/admin_pie.png")
+        plt.clf()
     #bar chart for revenue per lot
     results = db.session.query(ParkingLot.location_name,func.sum(Booking.parking_cost))\
     .join(ParkingSpot, ParkingSpot.lot_id == ParkingLot.id)\

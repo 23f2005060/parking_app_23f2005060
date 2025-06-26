@@ -70,9 +70,15 @@
       </tbody>
     </table>
   </div>
+  {% if os != 0 or a_s != 0 %}
   <div>
     <img src="/static/admin_pie.png" alt="parking spots">
   </div>
+  {% else %}
+  <div>
+    <h3 style="text-align: center;">There is no parking lot</h3>
+  </div>
+  {% endif %}
   <div>
     <img src="/static/admin_bar.png" alt="revenue per lot">
   </div>
