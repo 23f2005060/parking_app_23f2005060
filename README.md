@@ -1,6 +1,7 @@
 # parking_app_23f2005060
 MAD I project for diploma in programming by IIT Madras
-Technologies: Python, Flask, SQLAlchemy, SQLite, HTML, CSS, JavaScript, Matplotlib
+
+Technologies: Python, Flask, SQLAlchemy, SQLite, HTML, CSS, Matplotlib
 
 Developed a web-based vehicle parking management application to manage parking lots, parking spots and vehicle bookings.
 
